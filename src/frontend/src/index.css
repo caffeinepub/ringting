@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: oklch(98% 0.01 240);
+    --foreground: oklch(15% 0.02 240);
+    --card: oklch(100% 0 0);
+    --card-foreground: oklch(15% 0.02 240);
+    --popover: oklch(100% 0 0);
+    --popover-foreground: oklch(15% 0.02 240);
+    --primary: oklch(55% 0.22 25);
+    --primary-foreground: oklch(100% 0 0);
+    --secondary: oklch(92% 0.02 240);
+    --secondary-foreground: oklch(15% 0.02 240);
+    --muted: oklch(94% 0.01 240);
+    --muted-foreground: oklch(50% 0.01 240);
+    --accent: oklch(92% 0.02 240);
+    --accent-foreground: oklch(15% 0.02 240);
+    --destructive: oklch(55% 0.22 25);
+    --destructive-foreground: oklch(100% 0 0);
+    --border: oklch(88% 0.01 240);
+    --input: oklch(88% 0.01 240);
+    --ring: oklch(55% 0.22 25);
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: oklch(15% 0.02 240);
+    --foreground: oklch(98% 0.01 240);
+    --card: oklch(18% 0.02 240);
+    --card-foreground: oklch(98% 0.01 240);
+    --popover: oklch(18% 0.02 240);
+    --popover-foreground: oklch(98% 0.01 240);
+    --primary: oklch(65% 0.24 30);
+    --primary-foreground: oklch(15% 0.02 240);
+    --secondary: oklch(25% 0.02 240);
+    --secondary-foreground: oklch(98% 0.01 240);
+    --muted: oklch(25% 0.02 240);
+    --muted-foreground: oklch(65% 0.01 240);
+    --accent: oklch(25% 0.02 240);
+    --accent-foreground: oklch(98% 0.01 240);
+    --destructive: oklch(55% 0.22 25);
+    --destructive-foreground: oklch(98% 0.01 240);
+    --border: oklch(30% 0.02 240);
+    --input: oklch(30% 0.02 240);
+    --ring: oklch(65% 0.24 30);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

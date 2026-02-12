@@ -1,0 +1,215 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "RingTing: Public feed with TikTok-style rectangular UI, RingTing bottom navigation, settings RT menu, search, profile/stats, and in-feed action stack",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "summary": "Allow browsing the feed while signed out, but gate user-specific actions behind Internet Identity sign-in prompts.",
+      "acceptanceCriteria": [
+        "When not signed in, the Feed screen renders and plays videos normally.",
+        "When not signed in, attempting any gated action (like/follow/favorite/comment/create) shows an English message prompting sign-in and does not perform the action.",
+        "When signed in, gated actions are enabled and behave normally."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove the global AuthGate wrapper so anonymous users can access the main app flow (Feed/Search/Profile) while keeping gated actions enforced at the feature level; update the view state to include new screens required by navigation (Feed/Search/Profile/Create/Stats)."
+        },
+        {
+          "path": "frontend/src/utils/requireSignIn.ts",
+          "operation": "create",
+          "description": "Add a small shared helper that checks Internet Identity authentication state and, when signed out, shows an English toast message prompting sign-in and returns a boolean to prevent gated mutations from running. Verify the component's usage instructions before implementing. (Uses the authorization component's frontend guidance for handling signed-out users and clearing cached data on logout.)"
+        },
+        {
+          "path": "frontend/src/features/feed/VideoCard.tsx",
+          "operation": "modify",
+          "description": "Update gated action handlers (like/follow/favorite/comment) to use the shared sign-in gating helper so signed-out users see an English prompt and no mutation is attempted; keep signed-in behavior enabled."
+        },
+        {
+          "path": "frontend/src/features/profile/ProfileCreateScreen.tsx",
+          "operation": "create",
+          "description": "Create a Profile/Create screen that is accessible while signed out, but gates Statistics and Create flows with an English sign-in prompt when necessary. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement a TikTok-like centered, phone-rectangle viewing area for the feed with consistent overlays and minimal chrome.",
+      "acceptanceCriteria": [
+        "On common viewport sizes (mobile and desktop), the feed visually presents a centered, phone-like rectangular content area for video playback.",
+        "The video remains the primary focal element with minimal surrounding chrome while still keeping navigation accessible."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Adjust the main content layout to visually center a phone-like rectangle area (max-width and aspect-ratio-friendly framing) while keeping header and bottom navigation accessible."
+        },
+        {
+          "path": "frontend/src/features/feed/FeedScreen.tsx",
+          "operation": "modify",
+          "description": "Update feed layout spacing and container sizing so the video area appears centered within a phone-like rectangle across mobile and desktop viewports."
+        },
+        {
+          "path": "frontend/src/features/feed/VideoCard.tsx",
+          "operation": "modify",
+          "description": "Refactor the post UI to a modern short-video style with overlays (creator/caption and right-side action stack) positioned consistently within the rectangular video frame."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add/adjust a small set of global utility styles (as needed) to support the centered phone-rectangle feed framing without introducing new global stylesheet paths."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Replace bottom navigation with the RingTing 3-part model: For You, Plus (Search), and Profile/Create with placeholder avatar.",
+      "acceptanceCriteria": [
+        "Bottom navigation shows three controls: For You, Plus (Search), and Profile/Create.",
+        "Tapping For You navigates to the feed.",
+        "Tapping Plus navigates to a Search screen that includes a visible search input at the top.",
+        "Tapping Profile/Create navigates to a profile screen (even if minimal at first) and shows a profile image placeholder in the bottom nav."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BottomNav.tsx",
+          "operation": "create",
+          "description": "Create a dedicated BottomNav component implementing the three RingTing controls (For You, Plus/Search, Profile/Create) and rendering a profile image placeholder when no image is available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Replace the existing bottom navigation with BottomNav and wire it to the updated view navigation model."
+        },
+        {
+          "path": "frontend/src/features/search/SearchScreen.tsx",
+          "operation": "create",
+          "description": "Create a Search screen with a visible search input at the top and results for videos and/or creators. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the new Search and Profile/Create screens into the app's view switching so bottom navigation transitions render the correct screen content."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add a top-right prominent RT settings control that opens a menu with Help, Contact Us (phone), and Sign in/Log out.",
+      "acceptanceCriteria": [
+        "An RT settings control is visible in the top-right of the main app experience.",
+        "Clicking/tapping the RT control opens a menu/panel showing Help and Contact Us with the exact phone number 720-970-4653.",
+        "The menu shows “Sign in” when signed out and triggers Internet Identity login; it shows “Log out” when signed in and logs out successfully."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SettingsMenuRT.tsx",
+          "operation": "create",
+          "description": "Create an RT settings control and menu/panel UI that shows Help, Contact Us (720-970-4653), and conditionally renders Sign in or Log out based on Internet Identity state. Verify the component's usage instructions before implementing. (Uses the authorization component's frontend guidance for Internet Identity login/logout and clearing cached data on logout.)"
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Place the SettingsMenuRT control in the top-right of the main app header area, replacing the current standalone login button placement while keeping login/logout functionality accessible through the RT menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add a right-side in-feed action stack (Follow, Favorite, Like, Comments) with signed-out gating and signed-in persisted behavior using existing backend calls.",
+      "acceptanceCriteria": [
+        "Each video shows a vertical action stack with controls for Follow, Favorite, Like, and Comments.",
+        "Like updates the like count and prevents duplicate likes per user per post (existing behavior remains intact).",
+        "When signed out, tapping Follow/Favorite/Comments shows an English sign-in prompt and does not perform the action.",
+        "When signed in, Follow and Favorite toggle state and persist across refresh for that user.",
+        "When signed in, Comments allows adding a text comment and viewing existing comments for a post."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/api/backendClient.ts",
+          "operation": "modify",
+          "description": "Extend the BackendClient wrapper to include typed calls for follow/unfollow behavior (toggle via followCreator and status checks), favorite behavior (favoritePost plus status/count queries), and comment behavior (getComments/addComment), with consistent error handling."
+        },
+        {
+          "path": "frontend/src/hooks/useFollow.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for reading follow status and toggling follow for a creator, including cache invalidation for affected screens. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useFavorite.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for reading favorite status/count and toggling favorite for a post, including cache invalidation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useComments.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for listing comments for a post and adding a comment, including cache invalidation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/comments/CommentsPanel.tsx",
+          "operation": "create",
+          "description": "Create a comments UI (panel/dialog/sheet) that shows existing comments and allows adding a text comment when signed in; when signed out, actions are gated with an English prompt. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/feed/VideoCard.tsx",
+          "operation": "modify",
+          "description": "Implement the vertical right-side action stack (Follow, Favorite, Like, Comments) over the video frame; ensure Like stays wired to existing like/unlike hooks, and integrate Follow/Favorite/Comments via the new hooks with signed-out gating."
+        },
+        {
+          "path": "frontend/src/hooks/useLike.ts",
+          "operation": "modify",
+          "description": "Ensure like/unlike cache invalidation covers any new query keys introduced for per-post action state so the UI stays consistent after toggles."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add Profile/Create screen entry points for Statistics and a prominent RT create button that leads into a capture/upload flow and posts via the existing create-post mechanism.",
+      "acceptanceCriteria": [
+        "Profile/Create screen includes a Statistics entry and a large RT create button.",
+        "Statistics screen renders at least: total likes received on the creator’s posts, total comments received on the creator’s posts, and follower count; if “viewers” cannot be measured yet, show it as 0 or “Not available yet” (English).",
+        "The RT create button navigates into a capture/upload experience that ends in successfully posting a new video through the existing create-post mechanism."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/profile/ProfileCreateScreen.tsx",
+          "operation": "modify",
+          "description": "Add the Statistics entry point and a large RT create button; wire navigation to Stats and Create flow views, with signed-out gating prompts where needed. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/profile/StatsScreen.tsx",
+          "operation": "create",
+          "description": "Create a Statistics screen that queries available backend stats for the creator and renders viewers/likes/comments/followers in English, showing viewers as 0 or 'Not available yet' when not measurable. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCreatorStats.ts",
+          "operation": "create",
+          "description": "Add a React Query hook to fetch and cache creator statistics data needed by the Stats screen. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/create/CreateFlowScreen.tsx",
+          "operation": "create",
+          "description": "Create a capture/upload flow screen that provides an obvious path to select a video file and proceed to posting, ending in a successful create-post. Where camera preview is offered, use the camera component's useCamera hook for a stable preview and error handling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/upload/UploadScreen.tsx",
+          "operation": "modify",
+          "description": "Reuse UploadScreen as the final step of the create flow and ensure it is reachable from the Profile/Create RT create button flow; keep all user-facing text in English."
+        },
+        {
+          "path": "frontend/src/hooks/useCreatePost.ts",
+          "operation": "modify",
+          "description": "Ensure create-post continues to use ExternalBlob for uploads. Verify the component's usage instructions before implementing. (Uses the blob-storage component's ExternalBlob representation for large video upload/streaming.)"
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Profile/Create, Statistics, and Create flow views into app navigation so they are reachable via the bottom nav and Profile screen entry points (no orphan screens)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-app-so-users-can-browse-the-video-feed-without-signing-in-while-keeping-sign-in-required-for-user-specific-actions-like-follow-favorite-comment-create-upload",
+      "featureTitle": "Update the app so users can browse the video feed without signing in, while keeping sign-in required for user-specific actions (like, follow, favorite, comment, create/upload).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/feed/VideoCard.tsx",
+        "frontend/src/features/profile/ProfileCreateScreen.tsx",
+        "frontend/src/utils/requireSignIn.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-change-the-overall-layout-to-a-tiktok-like-rectangular-viewing-area-the-feed-should-feel-centered-within-a-phone-like-rectangle-not-full-width-desktop-cards-with-the-video-centered-and-ui-overlays-actions-positioned-in-a-consistent-modern-short-video-style",
+      "featureTitle": "Change the overall layout to a TikTok-like rectangular viewing area: the feed should feel centered within a phone-like rectangle (not full-width desktop cards), with the video centered and UI overlays/actions positioned in a consistent, modern short-video style.",
+      "files": [
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/features/feed/FeedScreen.tsx",
+        "frontend/src/features/feed/VideoCard.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-replace-the-existing-bottom-navigation-with-a-3-part-ringting-navigation-model-left-for-you-feed-center-a-plus-button-that-opens-a-search-screen-with-a-search-bar-for-videos-and-or-creators-right-a-profile-create-entry-that-uses-a-profile-image-placeholder-when-not-available",
+      "featureTitle": "Replace the existing bottom navigation with a 3-part RingTing navigation model: left = “For You” (feed), center = a plus button that opens a Search screen (with a search bar for videos and/or creators), right = a Profile/Create entry that uses a profile image placeholder when not available.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/components/BottomNav.tsx",
+        "frontend/src/features/search/SearchScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-top-right-settings-button-styled-as-a-prominent-rt-control-that-opens-a-menu-containing-help-contact-us-display-the-phone-number-720-970-4653-and-either-sign-in-when-signed-out-or-log-out-when-signed-in",
+      "featureTitle": "Add a top-right settings button styled as a prominent “RT” control that opens a menu containing: Help, Contact Us (display the phone number 720-970-4653), and either “Sign in” (when signed out) or “Log out” (when signed in).",
+      "files": [
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/components/SettingsMenuRT.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-in-feed-right-side-action-stack-ui-next-to-the-video-follow-creator-favorite-like-and-comments-like-must-remain-wired-to-the-existing-like-unlike-backend-behavior-the-other-actions-must-have-clear-signed-out-gating-and-basic-persisted-behavior-in-the-backend-for-signed-in-users",
+      "featureTitle": "Implement the in-feed right-side action stack UI next to the video: Follow creator, Favorite, Like, and Comments. Like must remain wired to the existing like/unlike backend behavior; the other actions must have clear signed-out gating and basic persisted behavior in the backend for signed-in users.",
+      "files": [
+        "frontend/src/api/backendClient.ts",
+        "frontend/src/features/comments/CommentsPanel.tsx",
+        "frontend/src/features/feed/VideoCard.tsx",
+        "frontend/src/hooks/useComments.ts",
+        "frontend/src/hooks/useFavorite.ts",
+        "frontend/src/hooks/useFollow.ts",
+        "frontend/src/hooks/useLike.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-on-the-profile-create-screen-add-1-a-statistics-view-entry-point-showing-creator-metrics-viewers-likes-comments-followers-using-available-backend-data-and-2-a-prominent-rt-button-that-takes-the-creator-into-a-camera-upload-flow-and-then-allows-posting-a-video-to-ringting-editing-can-be-done-externally-ringting-must-still-support-selecting-a-file-and-posting",
+      "featureTitle": "On the Profile/Create screen, add: (1) a Statistics view entry point showing creator metrics (viewers, likes, comments, followers) using available backend data, and (2) a prominent “RT” button that takes the creator into a camera/upload flow and then allows posting a video to RingTing (editing can be done externally; RingTing must still support selecting a file and posting).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/create/CreateFlowScreen.tsx",
+        "frontend/src/features/profile/ProfileCreateScreen.tsx",
+        "frontend/src/features/profile/StatsScreen.tsx",
+        "frontend/src/hooks/useCreatorStats.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "camera@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

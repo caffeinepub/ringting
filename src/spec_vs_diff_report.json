@@ -1,0 +1,63 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T03:32:22.230Z",
+  "summary": "Most requested UI/navigation changes are present (centered phone-like feed shell, 3-part bottom nav, RT settings menu, Search/Profile/Stats/Create screens, comments panel, and sign-in gating helper). However, the spec-required *toggle* persistence for Follow/Favorite appears incomplete: the frontend only calls followCreator/favoritePost (no unfollow/unfavorite), and corresponding backend methods are not evidenced in the diff summary.",
+  "missing_requirements": [
+    {
+      "id": "REQ-11",
+      "requirement": "When signed in, Follow and Favorite toggle state and persist across refresh for that user.",
+      "reason": "Frontend shows only one-way mutations (followCreator and favoritePost) with no unfollow/unfavorite calls; this does not demonstrate toggle behavior. Follow UI also toasts 'Unfollowed' but still calls followCreator, suggesting missing toggle wiring.",
+      "evidence": [
+        "frontend/src/api/backendClient.ts (has followCreator(), favoritePost(), but no unfollowCreator()/unfavoritePost())",
+        "frontend/src/features/feed/VideoCard.tsx (handleFollow calls followMutation.mutateAsync(post.creator) regardless of current isFollowing; handleFavorite always calls favoriteMutation.mutateAsync(post.id))",
+        "frontend/src/hooks/useFollow.ts (only useFollowCreator() mutation present)",
+        "frontend/src/hooks/useFavorite.ts (only useFavoritePost() mutation present)"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Backend exposes authenticated methods to follow/unfollow a creator principal and favorite/unfavorite a post by id (with clear unauthorized errors).",
+      "reason": "The backend diff excerpt shows new state maps/types for followers/favorites/comments, but does not evidence explicit unfollow/unfavorite methods; the frontend client likewise only references followCreator/favoritePost and not unfollow/unfavorite methods.",
+      "evidence": [
+        "backend/main.mo (truncated; shows followers/favorites state but does not show unfollow/unfavorite methods in provided excerpt)",
+        "frontend/src/api/backendClient.ts (no unfollow/unfavorite methods referenced)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added a footer attributing the app as 'Built with ... using caffeine.ai'.",
+      "reason": "Not requested in the BuildRequest; could be acceptable but is additional user-facing functionality/content beyond the specified UI changes.",
+      "evidence": [
+        "frontend/src/components/AppShell.tsx (Footer section with caffeine.ai link and 'Built with' text)"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/api/backendClient.ts",
+    "frontend/src/components/AppShell.tsx",
+    "frontend/src/components/BottomNav.tsx",
+    "frontend/src/components/SettingsMenuRT.tsx",
+    "frontend/src/features/comments/CommentsPanel.tsx",
+    "frontend/src/features/create/CreateFlowScreen.tsx",
+    "frontend/src/features/feed/FeedScreen.tsx",
+    "frontend/src/features/feed/VideoCard.tsx",
+    "frontend/src/features/profile/ProfileCreateScreen.tsx",
+    "frontend/src/features/profile/StatsScreen.tsx",
+    "frontend/src/features/search/SearchScreen.tsx",
+    "frontend/src/hooks/useComments.ts",
+    "frontend/src/hooks/useCreatorStats.ts",
+    "frontend/src/hooks/useFavorite.ts",
+    "frontend/src/hooks/useFollow.ts",
+    "frontend/src/hooks/useLike.ts",
+    "frontend/src/index.css",
+    "frontend/src/utils/requireSignIn.ts",
+    "project_state.json"
+  ]
+}

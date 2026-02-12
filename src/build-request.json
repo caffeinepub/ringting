@@ -1,0 +1,155 @@
+{
+  "kind": "build_request",
+  "title": "RingTing: TikTok-style rectangular feed UI, bottom navigation, search, settings menu, and creator profile/stats entry points",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "text": "Update the app so users can browse the video feed without signing in, while keeping sign-in required for user-specific actions (like, follow, favorite, comment, create/upload).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-11",
+          "msg-12"
+        ],
+        "quotes": [
+          "No, you don’t need to sign in just to *open* or look at the app.",
+          "browsing works without signing in, but creating and interacting requires a login."
+        ]
+      },
+      "acceptanceCriteria": [
+        "When not signed in, the Feed screen renders and plays videos normally.",
+        "When not signed in, attempting any gated action (like/follow/favorite/comment/create) shows an English message prompting sign-in and does not perform the action.",
+        "When signed in, gated actions are enabled and behave normally."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Change the overall layout to a TikTok-like rectangular viewing area: the feed should feel centered within a phone-like rectangle (not full-width desktop cards), with the video centered and UI overlays/actions positioned in a consistent, modern short-video style.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "ok so i need it to be rectangular",
+          "and the short videos will be in the center of the screen"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On common viewport sizes (mobile and desktop), the feed visually presents a centered, phone-like rectangular content area for video playback.",
+        "The video remains the primary focal element with minimal surrounding chrome while still keeping navigation accessible."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Replace the existing bottom navigation with a 3-part RingTing navigation model: left = “For You” (feed), center = a plus button that opens a Search screen (with a search bar for videos and/or creators), right = a Profile/Create entry that uses a profile image placeholder when not available.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "at the bottom we need the little plus sign which takes you to the search bar to search videos and/or creators and on the right side of it we have create with can be your profile image, on the left of the plus will be your for you to watch random videos generated at random"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Bottom navigation shows three controls: For You, Plus (Search), and Profile/Create.",
+        "Tapping For You navigates to the feed.",
+        "Tapping Plus navigates to a Search screen that includes a visible search input at the top.",
+        "Tapping Profile/Create navigates to a profile screen (even if minimal at first) and shows a profile image placeholder in the bottom nav."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Add a top-right settings button styled as a prominent “RT” control that opens a menu containing: Help, Contact Us (display the phone number 720-970-4653), and either “Sign in” (when signed out) or “Log out” (when signed in).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "on the top right of the rectangular screen we have the settings button this can look like a large RT for RingTing so when you click on it shows you help, how to contact us, at 720-970-4653 for any help or glitches and the log out button and if not already signed into RingTing the button to sign in"
+        ]
+      },
+      "acceptanceCriteria": [
+        "An RT settings control is visible in the top-right of the main app experience.",
+        "Clicking/tapping the RT control opens a menu/panel showing Help and Contact Us with the exact phone number 720-970-4653.",
+        "The menu shows “Sign in” when signed out and triggers Internet Identity login; it shows “Log out” when signed in and logs out successfully."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Implement the in-feed right-side action stack UI next to the video: Follow creator, Favorite, Like, and Comments. Like must remain wired to the existing like/unlike backend behavior; the other actions must have clear signed-out gating and basic persisted behavior in the backend for signed-in users.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "on the right of the videos will have the follow button to follow the creator, the favorite button to help get more things that you like on your feed, the like button to like the video and show the creator you enjoyed it, and the comments button to add a comment"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each video shows a vertical action stack with controls for Follow, Favorite, Like, and Comments.",
+        "Like updates the like count and prevents duplicate likes per user per post (existing behavior remains intact).",
+        "When signed out, tapping Follow/Favorite/Comments shows an English sign-in prompt and does not perform the action.",
+        "When signed in, Follow and Favorite toggle state and persist across refresh for that user.",
+        "When signed in, Comments allows adding a text comment and viewing existing comments for a post."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Add backend support for following creators, favoriting posts, and commenting on posts, including queries needed by the UI to render follow status, favorite status, favorite counts (if shown), and post comments.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "follow button to follow the creator",
+          "favorite button",
+          "comments button to add a comment"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes authenticated methods to follow/unfollow a creator principal, favorite/unfavorite a post by id, and add a comment to a post.",
+        "Backend exposes query methods to fetch follow/favorite status for the current caller (or returns enough data to compute it) and to list comments for a post.",
+        "Unauthorized callers (not signed in / not authorized as #user) are rejected with clear errors for follow/favorite/comment mutations."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "On the Profile/Create screen, add: (1) a Statistics view entry point showing creator metrics (viewers, likes, comments, followers) using available backend data, and (2) a prominent “RT” button that takes the creator into a camera/upload flow and then allows posting a video to RingTing (editing can be done externally; RingTing must still support selecting a file and posting).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-9"
+        ],
+        "quotes": [
+          "for the creators you go to your little profile picture at the right of the plus and there will be a button for statistics to see your viewers and likes and comments and followers but there will also be a big RT button which will bring you to your camera so that you can make your video use a different app to edit and click post to post it on RingTing"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Profile/Create screen includes a Statistics entry and a large RT create button.",
+        "Statistics screen renders at least: total likes received on the creator’s posts, total comments received on the creator’s posts, and follower count; if “viewers” cannot be measured yet, show it as 0 or “Not available yet” (English).",
+        "The RT create button navigates into a capture/upload experience that ends in successfully posting a new video through the existing create-post mechanism."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo; only add backend/migration.mo if state upgrades are required.",
+    "Do not edit files under frontend/src/components/ui or any frontend immutable paths (frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui). Compose around them instead.",
+    "All user-facing text must be in English.",
+    "Keep the app name as “RingTing” (do not rename)."
+  ],
+  "nonGoals": [
+    "Implement monetization or a Shop feature (explicitly deferred).",
+    "Exact 1:1 copying of TikTok branding/assets; implement a TikTok-like layout pattern while keeping RingTing’s own UI.",
+    "Third-party auth providers (only Internet Identity)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

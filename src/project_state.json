@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Shifted toward a TikTok-like rectangular UI for the short-video web platform, explicitly branded as “RingTing,” with bottom navigation (For You, plus/search, profile/create), a settings/RT menu, and core in-feed actions (follow/favorite/like/comments), plus creator stats and a camera entry point; monetization/shop deferred.",
+  "architectural_notes": [
+    "Avoid copying TikTok content/creators; platform should rely on user-uploaded content and original branding/design.",
+    "Brand name is confirmed as “RingTing”; use an RT-styled settings/menu entry in the UI.",
+    "Support/contact information is to be shown in-app via the settings menu (Help/Contact Us), including a phone number provided by the user.",
+    "Authentication expectation: app can be browsed without sign-in; interactions (follow/like/favorite/comment/post/stats) require sign-in."
+  ],
+  "known_issues": [
+    "Multiple build attempts failed with 'AI couldn't implement that request / struggled' during TikTok-style layout implementation; may require breaking work into smaller steps."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-add-a-simple-in-app-naming-branding-step-that-lets-the-builder-choose-an-app-name-from-a-short-list-and-or-enter-a-custom-name-then-persist-the-chosen-name-in-app-state-and-display-it-consistently-app-header-title-browser-tab-title-and-any-onboarding-screen-copy-all-user-facing-text-must-be-in-english",
+      "title": "Add a simple in-app naming/branding step that lets the builder choose an app name from a short list and/or enter a custom name, then persist the chosen name in app state and display it consistently (app header/title, browser tab title, and any onboarding screen copy). All user-facing text must be in English.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-implement-a-coherent-visual-theme-for-a-teen-friendly-short-video-web-app-with-consistent-typography-spacing-and-component-styling-across-the-app-pick-a-distinct-style-do-not-use-a-blue-purple-default-palette-and-apply-it-consistently-to-navigation-feed-and-upload-ui",
+      "title": "Define and implement a coherent visual theme for a teen-friendly short-video web app, with consistent typography, spacing, and component styling across the app. Pick a distinct style (do not use a blue/purple default palette) and apply it consistently to navigation, feed, and upload UI.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-initial-brand-assets-logo-wordmark-app-icon-and-wire-them-into-the-ui-as-static-frontend-assets-stored-under-frontend-public-assets-generated",
+      "title": "Generate and include initial brand assets (logo/wordmark + app icon) and wire them into the UI as static frontend assets stored under frontend/public/assets/generated.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-core-frontend-mvp-screens-and-navigation-for-the-short-video-app-1-sign-in-sign-out-via-internet-identity-2-vertical-short-video-feed-with-basic-controls-play-pause-caption-creator-and-3-an-upload-flow-for-posting-a-new-short-video-with-a-caption-use-react-query-for-loading-mutations-and-provide-loading-and-error-states",
+      "title": "Build the core frontend MVP screens and navigation for the short-video app: (1) sign-in/sign-out via Internet Identity, (2) vertical short-video feed with basic controls (play/pause, caption, creator), and (3) an upload flow for posting a new short video with a caption. Use React Query for loading/mutations and provide loading and error states.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-engagement-to-the-mvp-allow-authenticated-users-to-like-unlike-a-post-show-the-like-count-in-the-feed-prevent-duplicate-likes-per-user-per-post",
+      "title": "Add basic engagement to the MVP: allow authenticated users to like/unlike a post; show the like count in the feed; prevent duplicate likes per user per post.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-app-so-users-can-browse-the-video-feed-without-signing-in-while-keeping-sign-in-required-for-user-specific-actions-like-follow-favorite-comment-create-upload",
+      "title": "Update the app so users can browse the video feed without signing in, while keeping sign-in required for user-specific actions (like, follow, favorite, comment, create/upload).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-change-the-overall-layout-to-a-tiktok-like-rectangular-viewing-area-the-feed-should-feel-centered-within-a-phone-like-rectangle-not-full-width-desktop-cards-with-the-video-centered-and-ui-overlays-actions-positioned-in-a-consistent-modern-short-video-style",
+      "title": "Change the overall layout to a TikTok-like rectangular viewing area: the feed should feel centered within a phone-like rectangle (not full-width desktop cards), with the video centered and UI overlays/actions positioned in a consistent, modern short-video style.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-existing-bottom-navigation-with-a-3-part-ringting-navigation-model-left-for-you-feed-center-a-plus-button-that-opens-a-search-screen-with-a-search-bar-for-videos-and-or-creators-right-a-profile-create-entry-that-uses-a-profile-image-placeholder-when-not-available",
+      "title": "Replace the existing bottom navigation with a 3-part RingTing navigation model: left = “For You” (feed), center = a plus button that opens a Search screen (with a search bar for videos and/or creators), right = a Profile/Create entry that uses a profile image placeholder when not available.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-top-right-settings-button-styled-as-a-prominent-rt-control-that-opens-a-menu-containing-help-contact-us-display-the-phone-number-720-970-4653-and-either-sign-in-when-signed-out-or-log-out-when-signed-in",
+      "title": "Add a top-right settings button styled as a prominent “RT” control that opens a menu containing: Help, Contact Us (display the phone number 720-970-4653), and either “Sign in” (when signed out) or “Log out” (when signed in).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-in-feed-right-side-action-stack-ui-next-to-the-video-follow-creator-favorite-like-and-comments-like-must-remain-wired-to-the-existing-like-unlike-backend-behavior-the-other-actions-must-have-clear-signed-out-gating-and-basic-persisted-behavior-in-the-backend-for-signed-in-users",
+      "title": "Implement the in-feed right-side action stack UI next to the video: Follow creator, Favorite, Like, and Comments. Like must remain wired to the existing like/unlike backend behavior; the other actions must have clear signed-out gating and basic persisted behavior in the backend for signed-in users.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-the-profile-create-screen-add-1-a-statistics-view-entry-point-showing-creator-metrics-viewers-likes-comments-followers-using-available-backend-data-and-2-a-prominent-rt-button-that-takes-the-creator-into-a-camera-upload-flow-and-then-allows-posting-a-video-to-ringting-editing-can-be-done-externally-ringting-must-still-support-selecting-a-file-and-posting",
+      "title": "On the Profile/Create screen, add: (1) a Statistics view entry point showing creator metrics (viewers, likes, comments, followers) using available backend data, and (2) a prominent “RT” button that takes the creator into a camera/upload flow and then allows posting a video to RingTing (editing can be done externally; RingTing must still support selecting a file and posting).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Decide on a unique product name and branding for a TikTok-style short-video website",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Create initial UI/UX design for a short-video feed website (TikTok-like navigation, original look)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Build an MVP of the short-video web platform after naming and design are defined",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement an MVP backend data model and API for a TikTok-style short-video feed: authenticated users can create posts (caption + video), fetch a paginated feed of posts, and retrieve an individual video asset for playback. Enforce a reasonable maximum upload size and store enough metadata to render a feed (creator, timestamp, caption, like count).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Set product/app name to “RingTing” and reflect it in UI labels/branding (RT icon, app title).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement TikTok-like rectangular feed layout with bottom navigation: For You (random feed), plus button leading to search, and profile/create entry on right.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add settings button (large RT) on top-right that opens a menu with Help, Contact Us (phone number), Sign in/Log out depending on auth state.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Add in-feed right-side action stack: Follow creator, Favorite (feed preference), Like, and Comments.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Creator profile area: add Statistics page (viewers/likes/comments/followers) and a big RT button that opens camera flow and allows posting after external editing.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Defer/plan future monetization feature (Shop) for later phase.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Add backend support for following creators, favoriting posts, and commenting on posts, including queries needed by the UI to render follow status, favorite status, favorite counts (if shown), and post comments.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "RingTing",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
